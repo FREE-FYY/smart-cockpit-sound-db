@@ -21,8 +21,10 @@ import {
 } from "lucide-react";
 import type { Filters, SoundItem } from "./types";
 import TopNav from "./components/TopNav";
+import LiquidEther from "./components/LiquidEther/LiquidEther";
 
 const primaryCategories = ["警告音", "信息提示音", "操作反馈音", "状态提示音", "氛围音"];
+const liquidEtherColors = ["#69cee0", "#7ac4a1", "#3DD68C"];
 
 const emptyFilters: Filters = {
   primaryCategory: "",
@@ -200,10 +202,22 @@ function App() {
 
   return (
     <main className="home-portal-bg min-h-screen overflow-hidden text-white">
-      <span className="ambient-glow ambient-glow-left" />
-      <span className="ambient-glow ambient-glow-mid" />
-      <span className="ambient-glow ambient-glow-right" />
-      <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-5 sm:px-6 lg:px-8">
+      <div className="liquid-ether-backdrop" aria-hidden="true">
+        <LiquidEther
+          mouseForce={20}
+          cursorSize={100}
+          isViscous={false}
+          viscous={30}
+          colors={liquidEtherColors}
+          autoDemo
+          autoSpeed={0.3}
+          autoIntensity={2.7}
+          isBounce={false}
+          resolution={0.5}
+        />
+        <span className="liquid-ether-shade" />
+      </div>
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-5 sm:px-6 lg:px-8">
         <TopNav activeView={activeView} onNavigate={navigateTo} />
 
         {loadError && (

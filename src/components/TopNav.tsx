@@ -12,7 +12,7 @@ function TopNav({ activeView, onNavigate }: TopNavProps) {
   ];
 
   return (
-    <nav className="animate-nav-down sticky top-4 z-40 mx-auto mt-2 flex w-full max-w-[1200px] items-center justify-between rounded-[18px] bg-[rgba(10,18,34,0.68)] py-3 pl-2 pr-4 shadow-[0_18px_70px_rgba(0,0,0,.18)] backdrop-blur-xl sm:pl-2 sm:pr-5">
+    <nav className="animate-nav-down sticky top-4 z-40 mx-auto mt-2 flex w-full max-w-[1200px] items-center justify-between bg-transparent py-3 pl-2 pr-4 sm:pl-2 sm:pr-5">
       <button
         onClick={() => onNavigate("overview")}
         className="flex min-w-0 items-center gap-3 text-left transition hover:opacity-90"

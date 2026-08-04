@@ -17,17 +17,39 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #06100d;
+  background: #07100f;
 }
 
 .home-portal-bg {
   position: relative;
+  isolation: isolate;
+  background: #07100f;
+}
+
+.liquid-ether-backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
   background:
-    radial-gradient(circle at 18% 42%, rgba(61, 214, 140, 0.16), transparent 18%),
-    radial-gradient(circle at 82% 70%, rgba(0, 212, 146, 0.18), transparent 20%),
-    radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.045), transparent 36%),
-    radial-gradient(ellipse at 50% 105%, rgba(255, 255, 255, 0.035), transparent 38%),
-    linear-gradient(180deg, #0a0d1f 0%, #0b0f21 8.33%, #0d1024 16.67%, #0e1226 25%, #0f1429 33.33%, #11152b 41.67%, #12172e 50%, #141930 62.5%, #161b31 75%, #181d33 87.5%, #1a1f35 100%);
+    radial-gradient(circle at 14% 20%, rgba(105, 206, 224, 0.12), transparent 34%),
+    linear-gradient(180deg, #07100f 0%, #071412 100%);
+}
+
+.liquid-ether-backdrop .liquid-ether-container {
+  position: absolute;
+  inset: 0;
+  opacity: 0.88;
+}
+
+.liquid-ether-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(3, 9, 11, 0.2) 0%, rgba(3, 10, 11, 0.48) 48%, rgba(4, 12, 12, 0.7) 100%),
+    radial-gradient(circle at 50% 28%, transparent 0%, rgba(2, 7, 9, 0.18) 48%, rgba(2, 7, 9, 0.56) 100%);
 }
 
 .home-portal-bg::before {
@@ -39,6 +61,7 @@ body {
     radial-gradient(circle, rgba(226, 232, 240, 0.44) 0 1px, transparent 1.5px) 12% 18% / 180px 160px,
     radial-gradient(circle, rgba(148, 163, 184, 0.34) 0 1px, transparent 1.5px) 78% 24% / 220px 180px;
   opacity: 0.34;
+  z-index: 1;
 }
 
 .home-portal-bg::after {
@@ -53,6 +76,7 @@ body {
   background: radial-gradient(ellipse, rgba(45, 212, 191, 0.18), transparent 70%);
   filter: blur(18px);
   animation: glow-breathe 7s ease-in-out infinite;
+  z-index: 1;
 }
 
 .ambient-glow {
@@ -351,5 +375,18 @@ select option {
   50% {
     opacity: 0.52;
     transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-ether-backdrop canvas {
+    display: none;
+  }
+
+  .liquid-ether-backdrop {
+    background:
+      radial-gradient(circle at 28% 24%, rgba(105, 206, 224, 0.2), transparent 36%),
+      radial-gradient(circle at 76% 68%, rgba(61, 214, 140, 0.18), transparent 34%),
+      #07100f;
   }
 }
