@@ -1,0 +1,35 @@
+Option Explicit
+
+Private Sub Worksheet_Change(ByVal Target As Range)
+    On Error GoTo SafeExit
+
+    If Application.EnableEvents = False Then Exit Sub
+    If Target.CountLarge > 2000 Then Exit Sub
+
+    ' 监听会影响前缀、文件名或编号的列：
+    ' D 一级分类，F 二级分类，H 三级分类，J 空间，L 动态，N 品牌中文，
+    ' P 车型代码，Q 车型名称，S 音效名称
+    Dim watchRange As Range
+    Set watchRange = Union(Me.Columns(4), Me.Columns(6), Me.Columns(8), Me.Columns(10), _
+                           Me.Columns(12), Me.Columns(14), Me.Columns(16), Me.Columns(17), Me.Columns(19))
+
+    If Intersect(Target, watchRange) Is Nothing Then Exit Sub
+
+    Application.EnableEvents = False
+
+    Dim cell As Range
+    Dim handledRows As Object
+    Set handledRows = CreateObject("Scripting.Dictionary")
+
+    For Each cell In Intersect(Target, watchRange).Cells
+        If cell.Row >= 2 Then
+            If Not handledRows.Exists(CStr(cell.Row)) Then
+                handledRows.Add CStr(cell.Row), True
+                Call modSoundDB.UpdateRowCode(Me, cell.Row)
+            End If
+        End If
+    Next cell
+
+SafeExit:
+    Application.EnableEvents = True
+End Sub
