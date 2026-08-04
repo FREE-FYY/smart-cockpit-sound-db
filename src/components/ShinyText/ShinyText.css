@@ -1,0 +1,38 @@
+.shiny-text {
+  display: inline-block;
+  color: var(--shiny-color);
+  background-image: linear-gradient(
+    var(--shiny-angle),
+    var(--shiny-color) 0%,
+    var(--shiny-color) 35%,
+    var(--shiny-highlight) 50%,
+    var(--shiny-color) 65%,
+    var(--shiny-color) 100%
+  );
+  background-size: 200% auto;
+  background-position: 150% center;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shiny-text-sweep var(--shiny-duration) linear var(--shiny-delay) infinite;
+}
+
+.shiny-text--disabled {
+  animation: none;
+}
+
+@keyframes shiny-text-sweep {
+  from {
+    background-position: 150% center;
+  }
+  to {
+    background-position: -50% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text {
+    animation: none;
+    background-position: 50% center;
+  }
+}

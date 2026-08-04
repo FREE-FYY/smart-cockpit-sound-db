@@ -22,6 +22,8 @@ import {
 import type { Filters, SoundItem } from "./types";
 import TopNav from "./components/TopNav";
 import LiquidEther from "./components/LiquidEther/LiquidEther";
+import ParticleText from "./components/ParticleText/ParticleText";
+import ShinyText from "./components/ShinyText/ShinyText";
 
 const primaryCategories = ["警告音", "信息提示音", "操作反馈音", "状态提示音", "氛围音"];
 const liquidEtherColors = ["#69cee0", "#7ac4a1", "#3DD68C"];
@@ -301,15 +303,38 @@ function Overview({ sounds, stats, loading, onSearch, onOpenLibrary }: OverviewP
         <span className="home-star left-[38%] top-[70%]" />
       </div>
 
-      <div className="mt-20 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-normal leading-5 text-[#d1d5dc] backdrop-blur-xl">
-        Beta · 1.0
-      </div>
-
-      <div className="mt-6 max-w-[1232px]">
-        <h1 className="text-[44px] font-bold leading-tight tracking-normal text-[#e5e7eb] sm:text-[60px]">智能座舱音效数据库</h1>
-        <h2 className="mt-2 bg-gradient-to-r from-[#3dd68c] via-[#00d492] to-[#00d5be] bg-clip-text pb-2 text-[38px] font-bold leading-[1.32] tracking-normal text-transparent sm:pb-3 sm:text-[60px]">
-          Intelligent Cockpit Sound Database
-        </h2>
+      <div className="mt-20 max-w-[1232px]">
+        <h1 className="text-[44px] font-bold leading-tight tracking-normal sm:text-[60px]">
+          <ShinyText
+            text="智能座舱音效数据库"
+            speed={2.4}
+            color="#cbd5e1"
+            shineColor="#ffffff"
+            spread={120}
+          />
+        </h1>
+        <ParticleText
+          className="home-particle-title mt-1"
+          text="Intelligent Cockpit Sound Database"
+          particleSize={2.2}
+          density={4}
+          color="#f8fafc"
+          highlightColor="#3DD68C"
+          scatter={190}
+          gatherDuration={1600}
+          stagger={420}
+          pointerRepel={42}
+          repelRadius={120}
+          idleDrift={0.8}
+          maxParticles={5200}
+          textScaleY={1.5}
+          fitWidthRatio={0.98}
+          trigger="mount"
+          fontSize="clamp(4.5rem, 6.5vw, 6rem)"
+          fontWeight={800}
+          fontFamily="inherit"
+          glow
+        />
         <p className="mx-auto mt-6 max-w-[672px] text-center text-[18px] leading-[29.25px] text-[#99a1af]">
           基于分类编码体系的智能座舱音效样本管理平台
           <br />
@@ -318,14 +343,41 @@ function Overview({ sounds, stats, loading, onSearch, onOpenLibrary }: OverviewP
       </div>
 
       <div className="mt-8 flex flex-col items-center">
-        <div className="flex h-[62px] items-center justify-center gap-6 text-[#99a1af]">
-          <Database className="h-[62px] w-[62px] text-[#3dd68c]" />
-          <span className="text-[30px] leading-[43px]">数据库总样本数</span>
+        <div className="flex h-[56px] items-center justify-center">
+          <ShinyText
+            className="text-[28px] leading-[40px]"
+            text="数据库总样本数"
+            speed={2.4}
+            color="#7f8998"
+            shineColor="#f8fafc"
+            spread={120}
+          />
         </div>
-        <div className="mt-1 font-mono text-[104px] font-bold leading-none text-[#3dd68c] drop-shadow-[0_0_18px_#3dd68c] sm:text-[132px]">
-          {loading ? "--" : totalSamples}
+        <ParticleText
+          className="home-particle-number mt-1"
+          text={loading ? "--" : String(totalSamples)}
+          particleSize={2.2}
+          density={4}
+          color="#f8fafc"
+          highlightColor="#3DD68C"
+          scatter={190}
+          gatherDuration={1600}
+          stagger={420}
+          pointerRepel={42}
+          repelRadius={120}
+          idleDrift={0.8}
+          trigger="mount"
+          fontSize="clamp(5rem, 13vw, 9rem)"
+          fontWeight={800}
+          fontFamily="inherit"
+          glow
+        />
+        <div className="mt-2 flex items-center justify-center gap-3">
+          <span className="text-[21px] leading-[31px] text-[#6a7282]">Total Sound Samples</span>
+          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-normal leading-5 text-[#d1d5dc] backdrop-blur-xl">
+            Beta · 1.0
+          </span>
         </div>
-        <div className="mt-2 text-[21px] leading-[31px] text-[#6a7282]">Total Sound Samples</div>
       </div>
 
       <form

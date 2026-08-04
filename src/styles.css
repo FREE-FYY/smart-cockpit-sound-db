@@ -125,6 +125,29 @@ body {
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.24);
 }
 
+.particle-text.home-particle-number {
+  width: min(560px, 92vw);
+  height: 190px;
+  min-height: 0;
+}
+
+.particle-text.home-particle-title {
+  width: min(1280px, 96vw);
+  height: 150px;
+  min-height: 0;
+}
+
+@media (min-width: 640px) {
+  .particle-text.home-particle-number {
+    height: 220px;
+  }
+
+  .particle-text.home-particle-title {
+    height: 200px;
+  }
+}
+
+
 .animate-fade-up {
   animation: fade-up 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
