@@ -307,7 +307,7 @@ function Overview({ sounds, stats, loading, onSearch, onOpenLibrary }: OverviewP
 
       <div className="mt-6 max-w-[1232px]">
         <h1 className="text-[44px] font-bold leading-tight tracking-normal text-[#e5e7eb] sm:text-[60px]">智能座舱音效数据库</h1>
-        <h2 className="mt-2 bg-gradient-to-r from-[#3dd68c] via-[#00d492] to-[#00d5be] bg-clip-text text-[38px] font-bold leading-tight tracking-normal text-transparent sm:text-[60px]">
+        <h2 className="mt-2 bg-gradient-to-r from-[#3dd68c] via-[#00d492] to-[#00d5be] bg-clip-text pb-2 text-[38px] font-bold leading-[1.32] tracking-normal text-transparent sm:pb-3 sm:text-[60px]">
           Intelligent Cockpit Sound Database
         </h2>
         <p className="mx-auto mt-6 max-w-[672px] text-center text-[18px] leading-[29.25px] text-[#99a1af]">

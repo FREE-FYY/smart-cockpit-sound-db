@@ -153,16 +153,26 @@ select option {
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #07100d;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(154, 251, 210, 0.28);
+  background: rgba(255, 255, 255, 0.24);
   border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
 }
 
 .radar-panel {
